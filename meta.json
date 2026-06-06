@@ -1,0 +1,12 @@
+{
+  "name": "currency-converter",
+  "version": "1.0.0",
+  "description": "Real-time currency converter with neon gradient theme",
+  "keywords": ["currency", "converter", "exchange-rates", "vite", "vanilla-js"],
+  "type": "web-app",
+  "stack": ["vite", "vanilla-js", "css"],
+  "api": "exchangerate-api.com",
+  "audience": ["travelers", "remote-workers", "global-audience"],
+  "theme": "dark-neon",
+  "license": "MIT"
+}

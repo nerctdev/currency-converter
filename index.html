@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Currency Converter — Live Exchange Rates</title>
+  <meta name="description" content="Real-time currency converter for travelers and remote workers. 70+ currencies, live rates, dark neon theme.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@450;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1 class="gradient-text">
+        <span class="logo-icon">⟁</span>
+        Currency<span class="text-cyan">Convert</span>
+      </h1>
+      <p class="subtitle">Live exchange rates for the global traveler</p>
+    </header>
+
+    <main>
+      <div class="converter-card" aria-label="Currency converter">
+
+        <!-- Loading overlay -->
+        <div class="card-loading" id="card-loading" aria-hidden="true">
+          <div class="spinner"></div>
+          <span>Loading rates…</span>
+        </div>
+
+        <!-- FROM -->
+        <div class="input-group">
+          <label class="input-label" for="from-currency">From</label>
+          <div class="currency-row">
+            <div class="select-wrapper">
+              <select id="from-currency" aria-label="Source currency"></select>
+              <span class="select-arrow" aria-hidden="true">▼</span>
+            </div>
+            <input
+              type="text"
+              id="amount"
+              class="amount-input"
+              inputmode="decimal"
+              autocomplete="off"
+              value="1"
+              aria-label="Amount to convert"
+            >
+          </div>
+        </div>
+
+        <!-- SWAP -->
+        <div class="swap-row">
+          <button id="swap-btn" class="swap-btn" aria-label="Swap currencies" title="Swap currencies">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16l-4-4 4-4"/>
+              <path d="M17 8l4 4-4 4"/>
+              <path d="M3 12h18"/>
+              <path d="M3 12h7"/>
+              <path d="M14 12h7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- TO -->
+        <div class="input-group">
+          <label class="input-label" for="to-currency">To</label>
+          <div class="currency-row">
+            <div class="select-wrapper">
+              <select id="to-currency" aria-label="Target currency"></select>
+              <span class="select-arrow" aria-hidden="true">▼</span>
+            </div>
+            <div class="result-box" id="result-box">
+              <span class="result-value" id="result-value">—</span>
+              <span class="result-currency" id="result-currency"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RATE INFO -->
+        <div class="rate-info" id="rate-info">
+          <button class="rate-display" id="rate-display" title="Click to flip rate direction" aria-label="Exchange rate, click to flip">
+            <span class="rate-icon" aria-hidden="true">⚡</span>
+            <span id="rate-text">1 USD = —</span>
+          </button>
+          <span class="updated-time" id="updated-time">
+            <span class="updated-icon" aria-hidden="true">◷</span>
+            <span id="updated-text">Loading…</span>
+          </span>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+          <button id="copy-btn" class="action-btn copy-btn" aria-label="Copy result to clipboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span id="copy-text">Copy Result</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STATUS BADGE -->
+      <div class="status-bar">
+        <span class="status-badge" id="status-badge">
+          <span class="status-dot live" id="status-dot"></span>
+          <span id="status-text">Live</span>
+        </span>
+        <span class="api-credit">Rates via <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a></span>
+      </div>
+
+      <!-- ERROR TOAST -->
+      <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built for travelers &amp; remote workers worldwide</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
